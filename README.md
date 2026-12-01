@@ -31,7 +31,7 @@
 7. **确认并发布**：仓库所有者审核后点击Merge。main更新后，GitHub Pages自动发布协作版预览网站；进度见Actions。Pull Request尚未合并时，不会更新协作版网站。
 8. **下一轮修改**：在个人Fork点击Sync fork更新main，再在GitHub Desktop中Fetch/Pull最新main，从它创建新的修改分支。若提示冲突，先解决冲突，再提交修改申请。
 
-原仓库协作版链接是https://siquel1325.github.io/5507-website/。个人Fork的预览不会自动开启；如需分享合并前的在线效果，在个人Fork的Settings → Pages选择Deploy from a branch、main及/(root)，随后使用自己的预览地址。仅修改分支的代码不会自动出现在个人main预览中，可另选该分支作为个人Pages发布源。
+协作版链接见上方“协作版网站预览”。个人Fork的预览不会自动开启；如需分享合并前的在线效果，在个人Fork的Settings → Pages选择Deploy from a branch、main及/(root)，随后使用自己的预览地址。仅修改分支的代码不会自动出现在个人main预览中，可另选该分支作为个人Pages发布源。
 
 ## 本地预览与检查
 
@@ -41,7 +41,7 @@
 node tools/preview.mjs
 ```
 
-然后打开http://127.0.0.1:5507/，按Ctrl+C停止。修改文件后刷新页面；无需npm install。
+然后打开[本地预览](http://127.0.0.1:5507/)，按Ctrl+C停止。修改文件后刷新页面；无需npm install。
 
 提交前执行：
 
