@@ -1,4 +1,4 @@
-# 食势观察：网站源码与协作
+# 食势观察：网站美化协作指南
 
 本仓库用于队友持续修改网站的视觉设计、布局和交互。源码以现有线上网站为起点，包含完整页面、数据和内置封面资源，无需构建或安装依赖。
 
@@ -20,16 +20,66 @@
 
 网站数据为590篇笔记，其中535篇通过相关性规则，55篇待复核；已采评论总数6979条。美化时保留这些数据及原帖关联。修改HTML元素ID或数据字段时，需同步检查app.js中的对应逻辑。
 
-## 推荐协作方式：Fork、修改分支、Pull Request
+## 第一步：建立个人副本（只需一次）
 
-1. **建立个人副本**：登录自己的GitHub账号，点击本仓库右上角Fork，将仓库复制到自己的账号。这一步只需做一次，不需要仓库所有者授予写入权限。
-2. **下载可同步的版本**：在GitHub Desktop中选择File → Clone repository，选择自己账号下的Fork。不要把siquel1325的原仓库当作有直接写入权限的个人副本。
-3. **创建修改分支**：从最新main建立分支，例如design/homepage或design/mobile。每轮独立修改使用一个新分支。
-4. **修改并预览**：用编辑器或AI修改文件。双击根目录index.html可直接查看；或按下方说明启动本地服务器。检查桌面和手机布局，以及搜索、筛选、分页、收藏、弹窗与导出功能。
-5. **上传到个人Fork**：在GitHub Desktop填写修改说明并Commit，再点击Publish branch或Push origin。此时只更新个人Fork，不会修改本仓库或现有网站。
-6. **申请合并**：在GitHub点击Compare & pull request；确认目标为siquel1325/5507-website的main，来源为自己Fork中的修改分支。简述修改内容并附上页面截图或个人预览链接。
-7. **确认并发布**：仓库所有者审核后点击Merge。main更新后，GitHub Pages自动发布协作版预览网站；进度见Actions。Pull Request尚未合并时，不会更新协作版网站。
-8. **下一轮修改**：在个人Fork点击Sync fork更新main，再在GitHub Desktop中Fetch/Pull最新main，从它创建新的修改分支。若提示冲突，先解决冲突，再提交修改申请。
+修改者登录个人GitHub账号，打开本仓库，点击右上角 **Fork → Create fork**，将仓库复制到个人账号。
+
+完成后会得到 `个人用户名/5507-website`。后续先把改动上传到这个个人副本，再申请合并到 `siquel1325/5507-website`。无需提供账号密码，也无需获得原仓库的直接写入权限。
+
+## 第二步：将个人副本下载到电脑（只需一次）
+
+安装并登录GitHub Desktop，在 **File → Clone repository** 中选择个人账号下的 `5507-website`，设置保存位置，点击 **Clone**。也可在URL选项卡填写个人Fork的地址。
+
+如果出现Fork用途选项，选择 **To contribute to the parent project**，表示向原项目提交修改。
+
+## 第三步：创建修改分支
+
+在GitHub Desktop中选择个人副本，切换到最新的 **main**，通过 **Current Branch → New Branch** 创建分支，例如 `design/homepage` 或 `design/mobile`。
+
+每轮独立修改使用一个新分支，不需要重新Fork仓库。
+
+## 第四步：修改并在本地预览
+
+用编辑器或AI打开克隆到电脑的整个项目文件夹，在该文件夹内修改并保存文件。颜色、字体、间距和布局主要修改 `style.css`，页面结构修改 `index.html`，交互功能修改 `app.js`。
+
+双击根目录的 **index.html** 查看效果；保存修改后刷新浏览器。也可使用下方本地预览服务器。提交前检查桌面和手机布局，以及搜索、筛选、分页、收藏、弹窗和导出功能。
+
+## 第五步：上传到个人Fork
+
+返回GitHub Desktop，在 **Changes** 中检查变更文件，在 **Summary** 填写修改说明，例如“调整首页配色及手机端卡片布局”，点击 **Commit to 当前分支名**。
+
+随后点击 **Publish branch**（首次上传该分支）或 **Push origin**（继续上传已有分支）。
+
+**Commit仅保存电脑上的版本；Publish branch或Push origin才会上传到GitHub。此时更新的是个人Fork，协作仓库和网站尚未更新。**
+
+## 第六步：提交合并申请（Pull Request）
+
+打开GitHub上的个人Fork，选择本轮修改分支，点击 **Compare & pull request**。若未出现提示，可在 **Pull requests → New pull request** 中选择跨Fork比较。
+
+核对合并方向：
+
+|选项|应选择的内容|
+|---|---|
+|base repository（接收修改的仓库）|`siquel1325/5507-website`|
+|base（接收修改的分支）|`main`|
+|head repository（修改来源仓库）|个人账号下的 `5507-website`|
+|compare（修改来源分支）|本轮修改分支，例如 `design/homepage`|
+
+填写标题、修改内容及页面截图，点击 **Create pull request**。
+
+如果同一份申请需要继续调整，在原修改分支继续修改、Commit并Push，改动会自动追加到该申请，无需重复创建。
+
+## 第七步：合并与发布
+
+**修改者负责提交Pull Request；仓库维护者负责检查改动并执行Merge。** 申请显示 **Merged** 后，改动进入协作仓库的main分支，GitHub Pages自动更新[协作版网站](https://siquel1325.github.io/5507-website/)，发布进度在仓库 **Actions** 中查看。
+
+仅上传个人Fork或创建Pull Request，不会更新协作版网站。合并前如需展示效果，可提供截图，或按下方说明开启个人Fork的在线预览。
+
+## 第八步：下一轮修改
+
+上一轮合并后，在GitHub个人Fork的 **main** 分支点击 **Sync fork → Update branch**，同步协作仓库最新内容。
+
+回到GitHub Desktop，切换到 **main**，点击 **Fetch origin**；如出现 **Pull origin**，继续点击以下载更新。随后从更新后的main创建新分支，重复第四至第七步。遇到冲突时先处理冲突并保留已有工作，不直接丢弃修改。
 
 协作版链接见上方“协作版网站预览”。个人Fork的预览不会自动开启；如需分享合并前的在线效果，在个人Fork的Settings → Pages选择Deploy from a branch、main及/(root)，随后使用自己的预览地址。仅修改分支的代码不会自动出现在个人main预览中，可另选该分支作为个人Pages发布源。
 
